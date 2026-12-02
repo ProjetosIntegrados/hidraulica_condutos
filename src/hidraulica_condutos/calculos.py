@@ -8,13 +8,6 @@ import math
 
 GRAVIDADE = 9.806  # m/s²
 TOLERANCIA_DIAMETRO_MM = 0.1
-DIAMETRO_MINIMO_M = 0.001
-DIAMETRO_MAXIMO_M = 10.0
-
-
-def mm_para_m(valor_mm):
-    """Converte milímetros em metros."""
-    return valor_mm / 1000
 
 
 def litros_para_m3(vazao_ls):
