@@ -176,6 +176,18 @@ A suíte cobre os oito tipos implementados, as equações exibidas no memorial, 
 ├── .github/
 │   └── workflows/
 │       └── verificacao.yml
+├── docs/
+│   └── fundamentacao_complementar.md
+├── exemplos/
+│   ├── casos_de_uso.md
+│   ├── teste_tipo_1.txt
+│   ├── teste_tipo_10.txt
+│   ├── teste_tipo_2.txt
+│   ├── teste_tipo_3.txt
+│   ├── teste_tipo_4.txt
+│   ├── teste_tipo_5.txt
+│   ├── teste_tipo_6.txt
+│   └── teste_tipo_7.txt
 ├── src/
 │   └── hidraulica_condutos/
 │       ├── __init__.py
@@ -187,9 +199,6 @@ A suíte cobre os oito tipos implementados, as equações exibidas no memorial, 
 │   ├── test_main.py
 │   ├── test_memorial.py
 │   └── test_terminal.py
-├── exemplos/
-│   └── casos_de_uso.md
-├── docs/
 ├── executar_terminal.py
 ├── README.md
 ├── LICENSE
