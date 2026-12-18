@@ -548,7 +548,7 @@ Os três exemplos representam diferentes formas de aplicação das equações de
 | Tipo de problema | Dados conhecidos | Grandezas determinadas |
 |---|---|---|
 | Tipo 1 — Dimensionamento | $Q$, $J$, $\varepsilon$ | $D$, $V$ |
-| Tipo 7 — Verificação | $D$, $J, $\varepsilon$ | $V$, $Q$ |
-| Tipo 10 — Rugosidade | $V$, $D$, $J$ | $\varepsilon$, $Q$ |
+| Tipo 7 — Verificação | $D$, $J$, $\varepsilon$ | $V$, $Q$ |
+| Tipo 10 — Rugosidade | $V$, $D$, $J$ | $\varepsilon$ , $Q$ |
 
 Os resultados dos exemplos de verificação e determinação da rugosidade são coerentes entre si: os valores de velocidade e vazão obtidos no tipo 7 são utilizados como dados no tipo 10, que recupera a rugosidade absoluta de aproximadamente 0,5 mm.
