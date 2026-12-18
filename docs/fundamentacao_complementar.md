@@ -169,7 +169,7 @@ Os modelos matemáticos utilizados pelo programa são aplicáveis ao cálculo de
 
 5. **Perdas de carga distribuídas:** o cálculo utiliza a equação de Darcy-Weisbach para representar as perdas distribuídas ao longo do comprimento do conduto. As perdas localizadas, como as provocadas por curvas, válvulas, entradas e saídas, não são consideradas explicitamente.
 
-6. **Escoamento em regime laminar ou turbulento:** o programa utiliza a expressão \(f=64/Re\) para o regime laminar e a equação de Colebrook-White para o regime turbulento. Para a faixa de transição, entre \(Re=2000\) e \(Re=4000\), o programa não realiza o cálculo do fator de atrito.
+6. **Escoamento em regime laminar ou turbulento:** o programa utiliza a expressão $f=64/Re$ para o regime laminar e a equação de Colebrook-White para o regime turbulento. Para a faixa de transição, entre $Re=2000$ e $Re=4000$, o programa não realiza o cálculo do fator de atrito.
 
 7. **Determinação da perda de carga a partir das cotas:** quando o usuário opta por informar o comprimento e as cotas dos reservatórios, considera-se que a diferença entre os níveis de energia disponíveis corresponde à perda de carga no trecho. Essa simplificação pressupõe reservatórios com pressão atmosférica nas superfícies livres e velocidades superficiais desprezíveis.
 
