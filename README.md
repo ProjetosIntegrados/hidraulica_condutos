@@ -8,6 +8,8 @@ A ferramenta resolve oito tipos de problemas de dimensionamento, verificação e
 
 O programa considera dois reservatórios interligados por um conduto circular cheio, com perdas de carga distribuídas, e utiliza as equações da continuidade, de Darcy-Weisbach e de Colebrook-White para determinar as grandezas hidráulicas envolvidas. A partir dos dados fornecidos pelo usuário, identifica o tipo de problema, calcula as incógnitas e apresenta os resultados e o memorial de cálculo no terminal.
 
+<img width="643" height="387" alt="image" src="https://github.com/user-attachments/assets/897894cd-956f-406d-bf8d-352b1160ee73" />
+
 ## Instalação
 
 O programa funciona pelo terminal e usa apenas a biblioteca padrão do Python.
@@ -74,7 +76,7 @@ $$
 
 3. Equação de Colebrook-White
    
-   Para o regime de escoamento turbulento, a equação relaciona o fator de atrito com a rugosidade relativa do conduto ($\varepsilon/D$) e o número de Reynolds. Como o fator de atrito aparece implicitamente nos dois lados da expressão, sua determinação exige um procedimento iterativo. No programa, a equação é resolvida numericamente por iterações sucessivas, partindo de uma estimativa inicial para o fator de atrito e atualizando seu valor até atingir o critério de convergência estabelecido.
+   Para o regime de escoamento turbulento, a equação relaciona o fator de atrito com a rugosidade relativa do conduto ($\varepsilon/D$) e o número de Reynolds, aplicando métodos numéricos ou soluções algébricas conforme a grandeza desconhecida em cada tipo de problema. Quando o fator de atrito precisa ser determinado diretamente, a equação é resolvida iterativamente por aproximações sucessivas, até atingir o critério de convergência estabelecido.
 
 $$
 \frac{1}{\sqrt{f}}=-2\log_{10}\left(\frac{\varepsilon}{3,71D}+\frac{2,51}{Re\sqrt{f}}\right)
