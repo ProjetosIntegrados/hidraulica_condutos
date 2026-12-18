@@ -6,7 +6,8 @@
 ## Descrição
 A ferramenta resolve oito tipos de problemas de dimensionamento, verificação e determinação da rugosidade de condutos sob pressão, conforme a tabela de casos implementados.
 
-O programa considera dois reservatórios interligados por um conduto circular cheio, com perdas de carga distribuídas. A partir dos dados fornecidos pelo usuário, identifica o tipo de problema, calcula as incógnitas e apresenta os resultados e o memorial de cálculo no terminal.
+O programa considera dois reservatórios interligados por um conduto circular cheio, com perdas de carga distribuídas, e utiliza as equações da continuidade, de Darcy-Weisbach e de Colebrook-White para determinar as grandezas hidráulicas envolvidas. A partir dos dados fornecidos pelo usuário, identifica o tipo de problema, calcula as incógnitas e apresenta os resultados e o memorial de cálculo no terminal.
+
 ## Instalação
 
 O programa funciona pelo terminal e usa apenas a biblioteca padrão do Python.
@@ -52,6 +53,60 @@ O programa identifica automaticamente o tipo de problema e executa os cálculos 
 - Temperatura da água, em °C.
 
 A perda de carga unitária também poderá ser calculada a partir do comprimento da tubulação e das cotas dos reservatórios.
+
+### Fundamentação Matemática
+
+1. Equação da continuidade
+   
+   Expressa o princípio da conservação da massa, de forma que vazão volumétrica é dada pelo produto entre a área da seção transversal e a velocidade média do escoamento.
+   
+$$
+Q=A\cdot V=\frac{\pi D^2}{4}\cdot V
+$$
+   
+2. Equação de Darcy-Weisbach
+   
+   Determina a perda de carga distribuída ao longo de uma tubulação, decorrente do atrito entre o fluido e as paredes internas do conduto.
+
+$$
+J=f\cdot\frac{V^2}{2gD}
+$$
+
+3. Equação de Colebrook-White
+   
+   Para o regime de escoamento turbulento, a equação relaciona o fator de atrito com a rugosidade relativa do conduto ($\varepsilon/D$) e o número de Reynolds. Como o fator de atrito aparece implicitamente nos dois lados da expressão, sua determinação exige um procedimento iterativo. No programa, a equação é resolvida numericamente por iterações sucessivas, partindo de uma estimativa inicial para o fator de atrito e atualizando seu valor até atingir o critério de convergência estabelecido.
+
+$$
+\frac{1}{\sqrt{f}}=-2\log_{10}\left(\frac{\varepsilon}{3,71D}+\frac{2,51}{Re\sqrt{f}}\right)
+$$
+
+Em que:
+
+$Q$ = vazão volumétrica (m³/s);
+
+$A$ = área da seção transversal do conduto (m²);
+
+$V$ = velocidade média do escoamento (m/s);
+
+$D$ = diâmetro interno do conduto (m);
+
+$J$ = perda de carga unitária (m/m);
+
+$f$ = fator de atrito de Darcy (adimensional);
+
+$g$ = aceleração da gravidade (m/s²);
+
+$\varepsilon$ = rugosidade absoluta da parede interna do conduto (m);
+
+$Re$ = número de Reynolds (adimensional).
+
+### Aplicação das equações no programa
+
+O programa utiliza as equações apresentadas para resolver os diferentes problemas de dimensionamento, verificação e determinação da rugosidade dos condutos.
+
+Para o regime laminar ($Re<2000$), o fator de atrito é calculado pela relação $f=64/Re$. Para o regime turbulento ($Re>4000$), utiliza-se a equação de Colebrook-White. A faixa de transição ($2000\leq Re\leq4000$) não possui método de cálculo implementado.
+
+As relações auxiliares necessárias à determinação do número de Reynolds e da viscosidade cinemática da água, bem como suas respectivas definições e unidades, estão apresentadas em [Fundamentação Complementar](docs/fundamentacao_complementar.md).
 
 ### Problemas implementados
 
