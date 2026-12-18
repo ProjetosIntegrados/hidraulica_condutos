@@ -179,6 +179,7 @@ A suíte cobre os oito tipos implementados, as equações exibidas no memorial, 
 │   └── workflows/
 │       └── verificacao.yml
 ├── docs/
+│   ├── apresentacao_hidraulica_condutos.pdf
 │   └── fundamentacao_complementar.md
 ├── exemplos/
 │   ├── casos_de_uso.md
